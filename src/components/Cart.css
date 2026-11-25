@@ -1,0 +1,246 @@
+.cart-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(100%, 29rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #faf8f3;
+  color: #172d40;
+  box-shadow: -12px 0 42px rgb(23 45 64 / 16%);
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.cart-drawer::backdrop {
+  background: rgb(17 36 51 / 42%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart-drawer[open] {
+    animation: cart-enter 220ms ease-out;
+  }
+
+  @keyframes cart-enter {
+    from { transform: translateX(100%); }
+  }
+}
+
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cart-header,
+.cart-footer {
+  padding: 1.125rem clamp(1rem, 4vw, 1.5rem);
+  flex-shrink: 0;
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6e0d5;
+}
+
+.cart-header h2,
+.cart-drawer h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+}
+
+.cart-close,
+.cart-quantity button,
+.cart-remove {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #244f6b;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cart-close {
+  border: 1px solid #e1e5e7;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cart-drawer button:focus-visible,
+.cart-drawer input:focus-visible {
+  outline: 2px solid #24678e;
+  outline-offset: -2px;
+}
+
+.cart-drawer button:disabled {
+  cursor: default;
+  opacity: .58;
+}
+
+.cart-items {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 clamp(1rem, 4vw, 1.5rem);
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: start;
+  padding-block: 1rem;
+  border-bottom: 1px solid #e6e0d5;
+}
+
+.cart-thumbnail {
+  width: 64px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.cart-item h3 {
+  font-size: 1.04rem;
+  overflow-wrap: anywhere;
+}
+
+.cart-unit-price,
+.cart-demo-note,
+.cart-empty p {
+  color: #51626d;
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+.cart-unit-price {
+  margin: .2rem 0 .45rem;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .125rem .5rem;
+}
+
+.cart-quantity {
+  display: inline-flex;
+  direction: ltr;
+  align-items: stretch;
+  border: 1px solid #dce2e4;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cart-quantity input {
+  width: 34px;
+  box-sizing: border-box;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: center;
+  font: inherit;
+  appearance: textfield;
+}
+
+.cart-quantity input::-webkit-inner-spin-button,
+.cart-quantity input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.cart-remove {
+  padding-inline: .25rem;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.cart-line-total {
+  white-space: nowrap;
+  font-size: .925rem;
+}
+
+.cart-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  overflow: auto;
+  gap: .65rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.cart-empty > svg {
+  padding: .85rem;
+  border-radius: 50%;
+  background: #e9eff1;
+  color: #244f6b;
+}
+
+.cart-empty p {
+  margin: 0 0 .45rem;
+}
+
+.cart-footer {
+  border-top: 1px solid #e6e0d5;
+  background: #fffdf9;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .75rem;
+  font-size: 1.1rem;
+}
+
+.cart-subtotal strong {
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.cart-demo-note {
+  margin: .6rem 0 0;
+}
+
+.cart-drawer .cart-primary {
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 0;
+  border-radius: 9px;
+  background: #244f6b;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-drawer .checkout-button {
+  width: 100%;
+  margin-top: .85rem;
+}
+
+.cart-drawer .checkout-button:disabled {
+  background: #e7ecee;
+  color: #425562;
+  opacity: 1;
+  cursor: not-allowed;
+}

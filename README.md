@@ -2,6 +2,29 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Local portfolio demo
+
+In PowerShell, start the API:
+
+```powershell
+$env:DEMO_MODE = 'true'
+npm.cmd run start:api
+```
+
+In a second PowerShell window, start the frontend on loopback:
+
+```powershell
+$env:HOST = '127.0.0.1'
+$env:PORT = '3001'
+$env:DANGEROUSLY_DISABLE_HOST_CHECK = 'true'
+npm.cmd start
+```
+
+Open [ViaBox](http://127.0.0.1:3001). The demo API runs at
+[127.0.0.1:5001/items](http://127.0.0.1:5001/items). Demo mode serves nine fictional
+kits without MongoDB and disables checkout and order creation. Keep the frontend
+bound to loopback when using the Create React App host-check workaround above.
+
 ## Available Scripts
 
 In the project directory, you can run:
