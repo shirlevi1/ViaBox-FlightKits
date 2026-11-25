@@ -1,17 +1,70 @@
-# Getting Started with Create React App
+# ViaBox — Travel-Inspired E-Commerce Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+ViaBox is a full-stack storefront for destination-themed flight kits. The concept brings a trip home through a box inspired by the flavors, sounds, and culture of a destination.
 
-## Local portfolio demo
+## Screenshots
 
-In PowerShell, start the API:
+Select any screenshot to view it at full size.
+
+| Destination gallery | Flight-kit catalog |
+| :---: | :---: |
+| [![ViaBox homepage with nine destination photos labeled in Hebrew](docs/Screenshot%202026-11-25%20180506.png)](docs/Screenshot%202026-11-25%20180506.png)<br>Responsive gallery with Hebrew destination labels. | [![Flight-kit catalog showing a region filter, sample prices, and product cards](docs/Screenshot%202026-11-25%20180522.png)](docs/Screenshot%202026-11-25%20180522.png)<br>Browse kits by region and compare sample prices. |
+| **Product details** | **Shopping cart** |
+| [![Japan flight-kit dialog with a product image, description, sample price, and Add to Cart button](docs/Screenshot%202026-11-25%20180541.png)](docs/Screenshot%202026-11-25%20180541.png)<br>Japan kit details and the Add to Cart action. | [![Right-side shopping cart drawer showing quantity controls and a subtotal](docs/Screenshot%202026-11-25%20180532.png)](docs/Screenshot%202026-11-25%20180532.png)<br>Right-side cart drawer with quantity controls and a subtotal. |
+
+## Overview
+
+I built the React storefront and Express API to demonstrate the path from discovering a destination to building a cart. Visitors browse the gallery, filter the catalog by region, open a kit’s details, and adjust their cart in a Hebrew right-to-left interface. The local portfolio demo ships with nine sample kits and starts without a database.
+
+## Features
+
+- Responsive destination gallery and flight-kit catalog with region filtering in demo mode.
+- Product detail dialogs with images, descriptions, sample prices in ILS, and shareable demo links such as `/?kit=demo-japan`.
+- RTL shopping cart with quantity editing, item removal, item counts, line totals, and a running subtotal.
+- Keyboard-operable product and cart dialogs with Escape-to-close and focus restoration.
+- Explicit demo mode with sample inventory and disabled checkout.
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React 19, React Router 7, JavaScript, CSS, and Create React App (`react-scripts`) |
+| Backend | Node.js, Express 4, and a JSON REST API |
+| Original persistence | MongoDB with Mongoose 8 |
+| Icons | Phosphor React and React Icons |
+
+## Architecture
+
+The original data flow was **React → Express REST API → MongoDB**. In the database-backed path, Mongoose reads items and persists orders when `MONGODB_URI` is configured.
+
+The local demo uses the same frontend and Express server. With `DEMO_MODE=true`, the server skips the MongoDB connection and serves records from [the bundled demo catalog](data/demoCatalog.js). The React development server proxies API requests to Express. The frontend reads the API’s `X-ViaBox-Demo` header to label the storefront and disable checkout.
+
+| Endpoint | Demo behavior |
+| --- | --- |
+| `GET /items` | Returns all nine sample kits. |
+| `GET /items/:id` | Returns a matching kit or HTTP `404` for an unknown ID. |
+| `POST /orders` | Rejects order creation with HTTP `403`. |
+
+## Local Setup
+
+Use Node.js and npm. This setup was verified with Node.js 24 and npm 11. Both apps use the root [package.json](package.json), so install dependencies once from the repository root.
+
+```powershell
+npm.cmd ci
+```
+
+**Terminal 1 — Express API**
+
+From the repository root, enable demo mode and start the API on port `5001`.
 
 ```powershell
 $env:DEMO_MODE = 'true'
 npm.cmd run start:api
 ```
 
-In a second PowerShell window, start the frontend on loopback:
+**Terminal 2 — React frontend**
+
+From the same directory, start the frontend on port `3001`.
 
 ```powershell
 $env:HOST = '127.0.0.1'
@@ -20,74 +73,19 @@ $env:DANGEROUSLY_DISABLE_HOST_CHECK = 'true'
 npm.cmd start
 ```
 
-Open [ViaBox](http://127.0.0.1:3001). The demo API runs at
-[127.0.0.1:5001/items](http://127.0.0.1:5001/items). Demo mode serves nine fictional
-kits without MongoDB and disables checkout and order creation. Keep the frontend
-bound to loopback when using the Create React App host-check workaround above.
+Keep `HOST` set to `127.0.0.1` when using this Create React App workaround for the development proxy. In Bash or Zsh, set the same environment variables with `export` and use `npm` in place of `npm.cmd`.
 
-## Available Scripts
+Open the [local storefront](http://127.0.0.1:3001) or check the [local catalog API](http://127.0.0.1:5001/items). To compile an optimized frontend build, run `npm.cmd run build` from the repository root.
 
-In the project directory, you can run:
+## Demo Limitations
 
-### `npm start`
+- The nine products and their prices are portfolio samples. The historical catalog is unavailable in the demo.
+- Checkout, payment processing, and order creation are disabled in demo mode.
+- Demo cart state is kept in memory and resets on a full page reload.
+- The demo runs without a MongoDB instance, hosted connection, or database credentials.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Engineering Highlights
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Separated the storefront into a shared React layout, catalog, product dialog, and cart drawer. Both the card and detail view update the same cart state.
+- Used responsive RTL layouts and native HTML dialogs for keyboard focus and modal behavior.
+- Kept catalog responses compatible across the demo and database-backed paths, with an explicit environment switch and an API-side guard against demo orders.
